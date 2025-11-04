@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-primary-50 via-white to-primary-100 dark:from-dark-900 dark:via-dark-800 dark:to-dark-900;
+    @apply text-dark-900 dark:text-dark-50;
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-white/80 dark:bg-dark-800/80;
+    @apply backdrop-blur-xl backdrop-saturate-150;
+    @apply border border-white/20 dark:border-dark-700/50;
+    @apply shadow-xl shadow-primary-500/10 dark:shadow-dark-900/30;
+    @apply rounded-2xl;
+  }
+  
+  /* Message bubble */
+  .message-bubble {
+    @apply px-4 py-2 rounded-2xl max-w-md break-words;
+    @apply shadow-md;
+  }
+  
+  .message-bubble-sent {
+    @apply bg-gradient-to-br from-primary-500 to-primary-600;
+    @apply text-white;
+    @apply rounded-br-md;
+  }
+  
+  .message-bubble-received {
+    @apply bg-white dark:bg-dark-700;
+    @apply text-dark-900 dark:text-dark-50;
+    @apply rounded-bl-md;
+  }
+  
+  /* Flagged message indicator */
+  .flagged-indicator {
+    @apply absolute -top-2 -right-2;
+    @apply w-6 h-6 rounded-full;
+    @apply bg-gradient-to-br from-red-500 to-orange-500;
+    @apply flex items-center justify-center;
+    @apply text-white text-xs font-bold;
+    @apply shadow-lg;
+    @apply animate-pulse-slow;
+  }
+  
+  /* Input field */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl;
+    @apply bg-white/50 dark:bg-dark-700/50;
+    @apply border border-dark-200 dark:border-dark-600;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500;
+    @apply placeholder-dark-400 dark:placeholder-dark-500;
+    @apply transition-all duration-200;
+  }
+  
+  /* Button primary */
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl;
+    @apply bg-gradient-to-r from-primary-500 to-primary-600;
+    @apply text-white font-medium;
+    @apply hover:from-primary-600 hover:to-primary-700;
+    @apply active:scale-95;
+    @apply transition-all duration-200;
+    @apply shadow-lg shadow-primary-500/30;
+  }
+  
+  /* Button secondary */
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl;
+    @apply bg-white/80 dark:bg-dark-700/80;
+    @apply text-dark-900 dark:text-dark-50;
+    @apply border border-dark-200 dark:border-dark-600;
+    @apply hover:bg-white dark:hover:bg-dark-700;
+    @apply active:scale-95;
+    @apply transition-all duration-200;
+  }
+  
+  /* Scrollbar styling */
+  .custom-scrollbar::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-dark-300 dark:bg-dark-600 rounded-full;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-400 dark:bg-dark-500;
+  }
+}
+
+/* Typing indicator animation */
+@keyframes typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-10px);
+  }
+}
+
+.typing-dot {
+  animation: typing 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
